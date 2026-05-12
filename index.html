@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto ML: Titanic</title>
+    <style>
+        :root {
+            --primary: #1E3A8A; /* Azul oscuro marítimo */
+            --secondary: #3B82F6; /* Azul claro */
+            --accent: #F59E0B; /* Amarillo contraste */
+            --bg: #F3F4F6;
+            --text: #1F2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0 0 1rem 0;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .methodology {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: #EFF6FF;
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        th {
+            background-color: #F8FAFC;
+            color: var(--primary);
+        }
+
+        .btn-demo {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-demo:hover {
+            background-color: #D97706;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6B7280;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Análisis y Predicción: El Naufragio del Titanic</h1>
+        <p>Un proyecto integral de Machine Learning aplicando la metodología CRISP-ML para predecir la supervivencia de los pasajeros basándose en datos históricos.</p>
+        <a href="#demo" class="btn-demo">Ver la App en Streamlit</a>
+    </header>
+
+    <div class="container">
+        
+        <section id="problem">
+            <h2>El Problema</h2>
+            <p>El hundimiento del Titanic es uno de los naufragios más infames de la historia. El 15 de abril de 1912, durante su viaje inaugural, el Titanic se hundió tras chocar con un iceberg, matando a 1502 de los 2224 pasajeros y tripulantes.</p>
+            <p>Aunque hubo algún elemento de suerte involucrado en sobrevivir, parece que algunos grupos de personas tenían más probabilidades de sobrevivir que otros. Nuestro <strong>objetivo</strong> en este proyecto es construir un modelo predictivo que responda a la pregunta: <em>"¿Qué tipo de personas tenían más probabilidades de sobrevivir?"</em> utilizando datos de pasajeros (edad, género, clase, etc.).</p>
+        </section>
+
+        <section id="crisp">
+            <h2>Metodología CRISP-ML (Lifecycle)</h2>
+            <p>Este proyecto se ha desarrollado siguiendo estrictamente las 6 fases del ciclo de vida del aprendizaje automático:</p>
+            <div class="methodology">
+                <div class="card">
+                    <h3>1. Identificación del Problema</h3>
+                    <p>Definir los objetivos (predecir supervivencia) y comprender el contexto histórico.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Recolección de Datos</h3>
+                    <p>Adquisición de la base de datos `titanic.csv` desde la plataforma Kaggle.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Preparación de Datos (ETL)</h3>
+                    <p>Limpieza de valores nulos (Edad, Embarque), mapeo de variables categóricas a numéricas y eliminación de características irrelevantes.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Modelado (EDA e Ingeniería)</h3>
+                    <p>Análisis exploratorio para descubrir patrones y entrenamiento de un algoritmo de <strong>Regresión Logística</strong>.</p>
+                </div>
+                <div class="card">
+                    <h3>5. Evaluación</h3>
+                    <p>Medición de la efectividad del modelo usando Accuracy, Matriz de Confusión y Reporte de Clasificación.</p>
+                </div>
+                <div class="card">
+                    <h3>6. Despliegue & Mantenimiento</h3>
+                    <p>Creación de una aplicación web interactiva en Python con <strong>Streamlit</strong> para hacer inferencias en tiempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="data">
+            <h2>Diccionario de Datos</h2>
+            <p>El modelo utiliza las siguientes variables (features) extraídas del dataset original:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Definición</th>
+                        <th>Clave / Notas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Survived</strong></td>
+                        <td>Supervivencia (Target)</td>
+                        <td>0 = No, 1 = Sí</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pclass</strong></td>
+                        <td>Clase del ticket</td>
+                        <td>1 = 1ra, 2 = 2da, 3 = 3ra</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sex</strong></td>
+                        <td>Sexo del pasajero</td>
+                        <td>male, female</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Age</strong></td>
+                        <td>Edad en años</td>
+                        <td>Valores fraccionarios si es menor a 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SibSp</strong></td>
+                        <td># de hermanos / cónyuges a bordo</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Parch</strong></td>
+                        <td># de padres / hijos a bordo</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fare</strong></td>
+                        <td>Tarifa del pasajero</td>
+                        <td>Precio pagado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Embarked</strong></td>
+                        <td>Puerto de embarque</td>
+                        <td>C = Cherbourg, Q = Queenstown, S = Southampton</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="demo" style="text-align: center; background-color: #EFF6FF; border: 2px dashed var(--secondary);">
+            <h2>¡Prueba el Modelo!</h2>
+            <p>Para probar las predicciones en vivo, debes ejecutar la aplicación web en tu entorno local con el siguiente comando en la terminal:</p>
+            <code style="background: #1F2937; color: #10B981; padding: 1rem; border-radius: 6px; display: inline-block; margin: 1rem 0; font-size: 1.2rem;">
+                streamlit run app.py
+            </code>
+            <p>Esto abrirá la aplicación interactiva donde podrás introducir características y descubrir si sobrevivirías al Titanic.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Desarrollado como proyecto de demostración de Machine Learning end-to-end con Python, Streamlit y HTML.</p>
+    </footer>
+
+</body>
+</html>
